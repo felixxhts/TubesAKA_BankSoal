@@ -53,14 +53,14 @@ Fitur yang dibangun:
 - Hasil pencarian menampilkan data karyawan, **jumlah perbandingan/langkah**, dan waktu eksekusi.
 - Kedua algoritma diakses lewat satu kontrak yang sama (Strategy Pattern).
 
-## 10. Kesimpulan
+<!--## 10. Kesimpulan
 
 `ISI setelah data terkumpul.` Kerangka:
 1. Linear Search terbukti O(n) (best O(1)); waktunya naik berbanding lurus dengan n.
 2. Binary Search terbukti O(log n) (best O(1)); waktunya hampir datar saat n membesar.
 3. Hasil percobaan `sesuai/sebagian menyimpang` dari teori karena `alasan`.
 4. Binary Search direkomendasikan untuk HRIS dengan pencarian berulang pada data stabil, sedangkan Linear Search cukup untuk data kecil atau pencarian tunggal.
-
+-->
 ## 11. Cara Menjalankan
 
 ```bash
