@@ -137,6 +137,75 @@ Tambahkan grafik (waktu eksekusi vs ukuran data) sebagai gambar di folder `docs/
 
 Disarankan tiga grafik: (1) Linear Search tiga skenario, (2) Binary Search tiga skenario, (3) perbandingan keduanya pada average case. Untuk menunjukkan perbedaan bentuk kurva, boleh ditambah grafik jumlah perbandingan vs n.
 
+## 8. Analisis Kompleksitas: Teori vs Percobaan
+
+### 8.1 Analisis teori
+
+**Linear Search**
+
+| Skenario | Jumlah perbandingan | Kelas kompleksitas |
+|---|---|---|
+| Best | 1 | **O(1)** |
+| Average | (n + 1) / 2 | **O(n)** |
+| Worst | n | **O(n)** |
+
+Ruang tambahan: **O(1)** (iteratif, hanya variabel penghitung).
+
+**Binary Search (rekursif)**
+
+Relasi rekurens: T(n) = T(n/2) + O(1), dengan T(1) = O(1). Dengan Teorema Master (a = 1, b = 2, d = 0) diperoleh T(n) = Θ(log n).
+
+| Skenario | Jumlah perbandingan | Kelas kompleksitas |
+|---|---|---|
+| Best | 1 | **O(1)** |
+| Average | ≈ log₂ n − 1 | **O(log n)** |
+| Worst | ⌊log₂ n⌋ + 1 | **O(log n)** |
+
+Ruang tambahan: **O(log n)** karena kedalaman *call stack* rekursi.
+
+**Biaya persiapan Binary Search:** pengurutan dengan Merge Sort memakan **O(n log n)** waktu (dilakukan sekali).
+
+Nilai teoritis untuk ukuran uji (worst case Binary Search = ⌊log₂ n⌋ + 1):
+
+| n | Linear worst (n) | Binary worst |
+|---:|---:|---:|
+| 100 | 100 | 7 |
+| 200 | 200 | 8 |
+| 400 | 400 | 9 |
+| 600 | 600 | 10 |
+| 800 | 800 | 10 |
+| 1000 | 1000 | 10 |
+
+### 8.2 Menentukan kelas kompleksitas dari data percobaan
+
+Cara yang dipakai: **rasio pertumbuhan** ketika n dilipatduakan (100 → 200 → 400).
+
+- Bila O(n): T(2n) / T(n) ≈ **2**.
+- Bila O(log n): T(2n) / T(n) ≈ **(log n + 1) / log n**, yaitu hanya sedikit di atas 1 (mis. 7 → 8 → 9 perbandingan).
+- Bila O(1): rasio ≈ **1**.
+
+| Perubahan n | Rasio Linear (avg) | Rasio Binary (avg) |
+|---|---:|---:|
+| 100 → 200 | `ISI` | `ISI` |
+| 200 → 400 | `ISI` | `ISI` |
+| 400 → 800 | `ISI` | `ISI` |
+
+Bisa ditambah regresi sederhana (mis. R² terhadap model `a·n` untuk Linear dan `a·log₂n` untuk Binary).
+
+### 8.3 Perbandingan teori vs percobaan
+
+Isi dengan temuan nyata dari data kalian. Poin-poin yang perlu dibahas:
+
+1. **Linear Search:** apakah kurva best case datar (O(1)), dan average/worst naik linear? Apakah rasio worst ≈ 2 saat n dilipatduakan? Apakah average ≈ setengah worst?
+2. **Binary Search:** apakah kurva ketiga skenario hampir datar dan naik sangat landai? Apakah jumlah perbandingan sesuai ⌊log₂ n⌋ + 1?
+3. **Titik silang:** pada n berapa Binary Search mulai terasa lebih cepat daripada Linear Search? Pada n kecil, selisihnya bisa tidak terlihat.
+4. **Penyimpangan dari teori** dan penyebabnya, misalnya:
+   - *Overhead* pemanggilan fungsi rekursif (Binary Search punya biaya per langkah yang lebih besar dari satu iterasi Linear Search).
+   - Derau pengukuran, *garbage collection*, optimasi JIT, dan *warm-up* mesin JavaScript.
+   - Resolusi `performance.now()` yang dibatasi browser.
+   - Pengaruh *cache* CPU pada n kecil, sehingga semua data muat di cache.
+5. **Kesimpulan:** apakah hasil percobaan mendukung teori, dan seberapa kuat.
+
 ## 11. Cara Menjalankan
 
 ```bash
