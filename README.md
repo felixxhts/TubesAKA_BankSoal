@@ -88,6 +88,55 @@ function benchmark(strategy, data, target, R = 10000) {
 **Ukuran data:** n = 100, 200, 400, 600, 800, 1000.
 **Lingkungan uji:** `ISI: CPU, RAM, OS, browser/versi, versi runtime`.
 
+## 7. Hasil Pengujian
+
+> **Isi tabel di bawah dari output aplikasi kalian.** Satuan: milidetik (ms) per satu pencarian. Sertakan juga rata-rata jumlah perbandingan agar analisisnya tidak bergantung pada derau waktu.
+
+### 7.1 Linear Search (iteratif)
+
+| n | Best (ms) | Average (ms) | Worst (ms) | Perbandingan Best | Perbandingan Avg | Perbandingan Worst |
+|---:|---:|---:|---:|---:|---:|---:|
+| 100 | | | | | | |
+| 200 | | | | | | |
+| 400 | | | | | | |
+| 600 | | | | | | |
+| 800 | | | | | | |
+| 1000 | | | | | | |
+
+### 7.2 Binary Search (rekursif)
+
+| n | Best (ms) | Average (ms) | Worst (ms) | Perbandingan Best | Perbandingan Avg | Perbandingan Worst |
+|---:|---:|---:|---:|---:|---:|---:|
+| 100 | | | | | | |
+| 200 | | | | | | |
+| 400 | | | | | | |
+| 600 | | | | | | |
+| 800 | | | | | | |
+| 1000 | | | | | | |
+
+### 7.3 Biaya pengurutan awal (untuk Binary Search)
+
+| n | Waktu sorting (ms) |
+|---:|---:|
+| 100 | |
+| 200 | |
+| 400 | |
+| 600 | |
+| 800 | |
+| 1000 | |
+
+### 7.4 Grafik
+
+Tambahkan grafik (waktu eksekusi vs ukuran data) sebagai gambar di folder `docs/` lalu tautkan:
+
+```markdown
+![Grafik Linear Search](docs/grafik-linear.png)
+![Grafik Binary Search](docs/grafik-binary.png)
+![Perbandingan Average Case](docs/grafik-perbandingan.png)
+```
+
+Disarankan tiga grafik: (1) Linear Search tiga skenario, (2) Binary Search tiga skenario, (3) perbandingan keduanya pada average case. Untuk menunjukkan perbedaan bentuk kurva, boleh ditambah grafik jumlah perbandingan vs n.
+
 ## 11. Cara Menjalankan
 
 ```bash
