@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pencarian Karyawan HRIS: Linear vs Binary Search</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Pencarian Karyawan berdasarkan Employee ID</h1>
+  <p>Tugas Besar Analisis Kompleksitas Algoritma, soal No. 69. Linear Search (iteratif) dibandingkan dengan Binary Search (rekursif) pada data Employee/HR Dataset.</p>
+</header>
+<main>
+  <section aria-labelledby="h-data">
+    <h2 id="h-data">1. Data karyawan</h2>
+    <div class="row">
+      <label>File CSV dataset (Kaggle)
+        <input type="file" id="csvFile" accept=".csv,text/csv">
+      </label>
+      <button class="ghost" id="btnDemo" type="button">Pakai data demo (sintetis)</button>
+      <label>Jumlah data kerja (n)
+        <select id="selN"></select>
+      </label>
+      <button id="btnLoad" type="button" disabled>Ambil sampel</button>
+    </div>
+    <p class="status" id="dataStatus" role="status">Belum ada data. Pilih file CSV atau pakai data demo.</p>
+    <p class="note">Untuk laporan, gunakan CSV asli dari Kaggle. Data demo hanya untuk mencoba aplikasi. Kolom yang dibaca: EmpID / Employee ID, Title, Supervisor.</p>
+    <div class="tablewrap" id="preview"></div>
+  </section>
+
+  <section aria-labelledby="h-search">
+    <h2 id="h-search">2. Cari karyawan</h2>
+    <div class="row">
+      <label>Employee ID
+        <input type="text" id="inpId" inputmode="numeric" placeholder="mis. 3427">
+      </label>
+      <label>Algoritma
+        <select id="selAlgo">
+          <option value="linear">Linear Search (iteratif)</option>
+          <option value="binary">Binary Search (rekursif)</option>
+        </select>
+      </label>
+      <button id="btnSearch" type="button" disabled>Cari</button>
+    </div>
+    <div id="searchOut" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="h-bench">
+    <h2 id="h-bench">3. Benchmark</h2>
+    <div class="row">
+      <label>Pengulangan per pengukuran (R)
+        <input type="number" id="inpR" value="3000" min="100" step="100">
+      </label>
+      <label>Jumlah pengukuran (median)
+        <input type="number" id="inpRep" value="7" min="1" max="30">
+      </label>
+      <label>Seed sampling
+        <input type="number" id="inpSeed" value="2026">
+      </label>
+      <button id="btnBench" type="button" disabled>Jalankan benchmark</button>
+      <progress id="prog" value="0" max="1" hidden></progress>
+    </div>
+    <p class="note">Ukuran uji: n = 100, 200, 400, 600, 800, 1000. Waktu (ms) adalah rata-rata per satu pencarian, diukur dengan performance.now() hanya di sekitar eksekusi algoritma. Tutup tab lain agar hasil lebih stabil.</p>
+    <p class="status" id="benchStatus" role="status"></p>
+    <div id="benchOut"></div>
+  </section>
+
+  <section aria-labelledby="h-md" id="secMd" hidden>
+    <h2 id="h-md">4. Tabel siap tempel ke README</h2>
+    <div class="row"><button id="btnCopy" type="button" class="ghost">Salin Markdown</button></div>
+    <textarea id="mdOut" readonly aria-label="Markdown tabel hasil"></textarea>
+  </section>
+</main>
+
+<script src="src/strategy/SearchStrategy.js"></script>
+<script src="src/strategy/LinearSearch.js"></script>
+<script src="src/strategy/BinarySearch.js"></script>
+<script src="src/sort/mergeSort.js"></script>
+<script src="src/data/data.js"></script>
+<script src="src/benchmark.js"></script>
+<script src="src/chart.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
