@@ -52,3 +52,55 @@ Fitur yang dibangun:
 - Kolom input Employee ID dan **dropdown pemilihan algoritma** (Linear Search / Binary Search).
 - Hasil pencarian menampilkan data karyawan, **jumlah perbandingan/langkah**, dan waktu eksekusi.
 - Kedua algoritma diakses lewat satu kontrak yang sama (Strategy Pattern).
+
+## 10. Kesimpulan
+
+`ISI setelah data terkumpul.` Kerangka:
+1. Linear Search terbukti O(n) (best O(1)); waktunya naik berbanding lurus dengan n.
+2. Binary Search terbukti O(log n) (best O(1)); waktunya hampir datar saat n membesar.
+3. Hasil percobaan `sesuai/sebagian menyimpang` dari teori karena `alasan`.
+4. Binary Search direkomendasikan untuk HRIS dengan pencarian berulang pada data stabil, sedangkan Linear Search cukup untuk data kecil atau pencarian tunggal.
+
+## 11. Cara Menjalankan
+
+```bash
+git clone <URL-REPO>
+cd <nama-folder>
+# ISI sesuai tech stack, contoh untuk web statis:
+# buka index.html di browser
+# atau
+# npx serve .        # (hanya untuk menyajikan file, bukan untuk algoritma)
+```
+
+Langkah memakai aplikasi:
+1. Buka aplikasi di `http://localhost:8000`.
+2. Muat data (n yang dipilih).
+3. Masukkan Employee ID, pilih algoritma pada dropdown, klik **Cari**.
+4. Lihat hasil, jumlah perbandingan, dan waktu eksekusi.
+5. Jalankan menu **Benchmark** untuk menghasilkan tabel dan grafik pengujian.
+
+## 12. Struktur Repositori
+
+```
+.
+├── README.md
+├── index.html
+├── src/
+│   ├── strategy/
+│   │   ├── SearchStrategy.js
+│   │   ├── LinearSearch.js
+│   │   └── BinarySearch.js
+│   ├── sort/mergeSort.js
+│   ├── data/employees.json     # hasil sampling dari dataset
+│   └── benchmark.js
+└── docs/
+    ├── grafik-linear.png
+    ├── grafik-binary.png
+    └── grafik-perbandingan.png
+```
+
+## Referensi
+
+- Dataset: Employee/HR Dataset, Kaggle (`ravindrasinghrana/employeedataset`).
+- Cormen, T. H., et al. *Introduction to Algorithms* (bab Divide and Conquer, Binary Search, Master Theorem).
+- Gamma, E., et al. *Design Patterns* (Strategy Pattern).
