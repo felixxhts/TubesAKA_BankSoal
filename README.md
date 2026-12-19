@@ -206,6 +206,33 @@ Isi dengan temuan nyata dari data kalian. Poin-poin yang perlu dibahas:
    - Pengaruh *cache* CPU pada n kecil, sehingga semua data muat di cache.
 5. **Kesimpulan:** apakah hasil percobaan mendukung teori, dan seberapa kuat.
 
+## 9. Mini ADR (Architecture Decision Record)
+
+**Judul:** Pemilihan algoritma pencarian berdasarkan Employee ID
+
+**Status:** Diterima
+
+**Konteks.** Fitur pencarian karyawan dipakai berulang oleh staf HR. Employee ID adalah kunci unik. Data awal tidak dijamin terurut, dan Binary Search mensyaratkan data terurut sehingga ada biaya pengurutan di depan.
+
+**Opsi.**
+1. Linear Search: tanpa persiapan, O(n) per pencarian.
+2. Binary Search: perlu pengurutan O(n log n) sekali, lalu O(log n) per pencarian.
+
+**Analisis titik impas.** Misalkan q = jumlah pencarian yang dilakukan pada data yang sama.
+
+- Biaya total Linear: q · n/2 (average).
+- Biaya total Binary: n · log₂n (sorting) + q · log₂n.
+- Binary lebih hemat bila q > n·log₂n / (n/2 − log₂n).
+
+Untuk n = 1000: sorting ≈ 1000 × 10 ≈ 10.000 perbandingan; hemat per pencarian ≈ 500 − 10 = 490. Maka titik impas ≈ **q > 20 pencarian**. Angka ini bersifat perkiraan dalam hitungan perbandingan; titik impas dalam waktu nyata dapat bergeser karena *overhead* rekursi dan sorting (cocokkan dengan hasil tabel 7.3 kalian).
+
+**Keputusan.**
+- **Linear Search cukup dipakai** bila: data kecil (puluhan–ratusan), pencarian jarang dilakukan (sekali-dua kali), data sering berubah (sehingga selalu perlu diurutkan ulang), atau data tidak bisa/ tidak perlu diurutkan.
+- **Binary Search lebih unggul** bila: data besar, pencarian sering dan berulang pada data yang relatif stabil, sehingga biaya sorting sekali dapat diamortisasi. Untuk HRIS, pola ini sesuai dengan pencarian profil harian oleh banyak staf.
+- **Rekomendasi:** simpan data karyawan dalam keadaan terurut berdasarkan Employee ID (urut saat import, sisipkan baru pada posisi yang tepat) dan gunakan Binary Search sebagai default; Linear Search tetap tersedia sebagai pembanding/cadangan.
+
+**Konsekuensi.** Kinerja pencarian stabil O(log n) dan skalabel, dengan *trade-off*: harus menjaga data tetap terurut, ada biaya tambahan pada penambahan data baru, dan penggunaan memori *stack* O(log n) untuk rekursi (tidak signifikan untuk n yang dipakai).
+
 ## 11. Cara Menjalankan
 
 ```bash
