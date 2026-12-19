@@ -60,6 +60,34 @@ Fitur yang dibangun:
 3. Hasil percobaan `sesuai/sebagian menyimpang` dari teori karena `alasan`.
 4. Binary Search direkomendasikan untuk HRIS dengan pencarian berulang pada data stabil, sedangkan Linear Search cukup untuk data kecil atau pencarian tunggal.
 -->
+
+## 6. Metodologi Pengujian
+
+**Pengukuran waktu.** `performance.now()` dipanggil **hanya di sekitar eksekusi algoritma** (tanpa memasukkan waktu render UI, parsing dataset, atau pengurutan awal).
+
+**Stabilitas pengukuran.** Pada n kecil, satu pencarian berlangsung kurang dari 1 ms sehingga hasilnya penuh derau. Karena itu, setiap titik data diukur dengan **mengulang pencarian sebanyak R kali** (`R = ISI, mis. 10.000`) di dalam satu pengukuran, lalu waktu dibagi R. Pengukuran diulang `ISI, mis. 5–10` kali dan diambil **median**.
+
+
+```javascript
+function benchmark(strategy, data, target, R = 10000) {
+  const t0 = performance.now();
+  for (let r = 0; r < R; r++) strategy.search(data, target);
+  const t1 = performance.now();
+  return (t1 - t0) / R;          // ms per pencarian
+}
+```
+
+**Skenario uji** (ditentukan sendiri, beserta alasannya):
+
+| Skenario | Linear Search | Binary Search | Alasan |
+|---|---|---|---|
+| **Best case** | Target di indeks pertama | Target tepat di elemen tengah | Pencarian selesai pada perbandingan pertama (1 langkah) |
+| **Average case** | Target acak (rata-rata dari banyak target acak yang ada di data) | Target acak (rata-rata dari banyak target acak yang ada di data) | Mewakili pemakaian nyata: staf HR mencari karyawan mana saja |
+| **Worst case** | Target di indeks terakhir **atau** tidak ada | Target tidak ada (atau di daun terdalam) | Seluruh data dipindai / seluruh tingkat pembagian dilalui |
+
+**Ukuran data:** n = 100, 200, 400, 600, 800, 1000.
+**Lingkungan uji:** `ISI: CPU, RAM, OS, browser/versi, versi runtime`.
+
 ## 11. Cara Menjalankan
 
 ```bash
