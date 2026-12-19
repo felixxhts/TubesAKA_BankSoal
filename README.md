@@ -73,7 +73,7 @@ cd <nama-folder>
 ```
 
 Langkah memakai aplikasi:
-1. Buka aplikasi di `http://localhost:8000`.
+1. Buka aplikasi di `http://localhost:8000` atau `https://sixties-translate-manned.ngrok-free.dev`.
 2. Muat data (n yang dipilih).
 3. Masukkan Employee ID, pilih algoritma pada dropdown, klik **Cari**.
 4. Lihat hasil, jumlah perbandingan, dan waktu eksekusi.
