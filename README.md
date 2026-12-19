@@ -5,7 +5,7 @@
 
 ## Identitas Kelompok
 
-| | |
+| | | 
 |---|---|
 | **Kelompok** | Blaugrana |
 | **Mata Kuliah** | Analisis Kompleksitas Algoritma |
@@ -46,7 +46,6 @@
 Aplikasi HRIS (*Human Resource Information System*) menyimpan data karyawan dalam jumlah besar. Staf HR sering perlu menemukan satu karyawan dengan cepat berdasarkan **Employee ID**.
 
 > *"Sebagai staf HR, saya ingin mencari karyawan berdasarkan Employee ID dari data karyawan sintetis, sehingga saya bisa cepat menemukan data seorang karyawan saat dibutuhkan."*
-
 Fitur yang dibangun:
 - Import dataset dan tampilkan data karyawan (Employee ID, Title, Supervisor).
 - Kolom input Employee ID dan **dropdown pemilihan algoritma** (Linear Search / Binary Search).
