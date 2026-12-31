@@ -253,9 +253,9 @@ function benchmark(strategy, data, target, R = 10000) {
 
 ### 7.4 Grafik
 
-![Grafik Linear Search](./grafik-Linear.png)
-![Grafik Binary Search](./grafik-Binary.png)
-![Perbandingan Average Case](./grafik-Perbandingan.png)
+![Grafik Linear Search](./grafik-linear.png)
+![Grafik Binary Search](./grafik-binary.png)
+![Perbandingan Average Case](./grafik-perbandingan.png)
 ![Perbandingan Average Case](./grafik-perbandingan-langkah.png)
 
 
