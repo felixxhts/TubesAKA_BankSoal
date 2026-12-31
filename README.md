@@ -211,40 +211,45 @@ function benchmark(strategy, data, target, R = 10000) {
 
 ## 7. Hasil Pengujian
 
-> **Isi tabel di bawah dari output aplikasi kalian.** Satuan: milidetik (ms) per satu pencarian. Sertakan juga rata-rata jumlah perbandingan agar analisisnya tidak bergantung pada derau waktu.
-
 ### 7.1 Linear Search (iteratif)
 
 | n | Best (ms) | Average (ms) | Worst (ms) | Perbandingan Best | Perbandingan Avg | Perbandingan Worst |
 |---:|---:|---:|---:|---:|---:|---:|
-| 100 | | | | | | |
-| 200 | | | | | | |
-| 400 | | | | | | |
-| 600 | | | | | | |
-| 800 | | | | | | |
-| 1000 | | | | | | |
+| 100 | 0.00000 | 0.00007 | 0.00010 | 1 | 51 | 100 |
+| 200 | 0.00000 | 0.00010 | 0.00022 | 1 | 101.41 | 200 |
+| 400 | 0.00000 | 0.00020 | 0.00040 | 1 | 204.22 | 400 |
+| 600 | 0.00000 | 0.00030 | 0.00060 | 1 | 301.93 | 600 |
+| 800 | 0.00000 | 0.00042 | 0.00077 | 1 | 407.07 | 800 |
+| 1000 | 0.00000 | 0.00050 | 0.00097 | 1 | 509.30 | 1000 |
 
 ### 7.2 Binary Search (rekursif)
 
 | n | Best (ms) | Average (ms) | Worst (ms) | Perbandingan Best | Perbandingan Avg | Perbandingan Worst |
 |---:|---:|---:|---:|---:|---:|---:|
-| 100 | | | | | | |
-| 200 | | | | | | |
-| 400 | | | | | | |
-| 600 | | | | | | |
-| 800 | | | | | | |
-| 1000 | | | | | | |
+| 100 | 0.00000 | 0.00005 | 0.00007 | 1 | 5.95 | 7 |
+| 200 | 0.00000 | 0.00005 | 0.00007 | 1 | 6.84 | 8 |
+| 400 | 0.00000 | 0.00007 | 0.00008 | 1 | 7.71 | 9 |
+| 600 | 0.00000 | 0.00007 | 0.00010 | 1 | 8.42 | 10 |
+| 800 | 0.00000 | 0.00007 | 0.00010 | 1 | 8.69 | 10 |
+| 1000 | 0.00000 | 0.00007 | 0.00010 | 1 | 9.13 | 10 |
 
 ### 7.3 Biaya pengurutan awal (untuk Binary Search)
 
 | n | Waktu sorting (ms) |
 |---:|---:|
-| 100 | |
-| 200 | |
-| 400 | |
-| 600 | |
-| 800 | |
-| 1000 | |
+| 100 | 0.00000 |
+| 200 | 0.00000 |
+| 400 | 0.00000 |
+| 600 | 0.10000 |
+| 800 | 0.20000 |
+| 1000 | 0.20000 |
+
+### 8.2 Rasio pertumbuhan (average case)
+
+| Perubahan n | Rasio waktu Linear | Rasio waktu Binary | Rasio perbandingan Linear | Rasio perbandingan Binary |
+|---|---:|---:|---:|---:|
+| 100 → 200 | 1.50 | 1.00 | 1.99 | 1.15 |
+| 200 → 400 | 2.00 | 1.33 | 2.01 | 1.13 |
 
 ### 7.4 Grafik
 
