@@ -247,9 +247,10 @@ function benchmark(strategy, data, target, R = 10000) {
 | 1000 | |
 
 ### 7.4 Grafik
-![Grafik Linear Search](./grafik Linear.png)
+
 ```markdown
 ![Grafik Linear Search](./grafik Linear.png)
+![Deskripsi Gambar](./grafik Perbandingan.png)
 ![Grafik Binary Search](grafik Binary.png)
 ![Perbandingan Average Case](grafik Perbandingan.png)
 ```
