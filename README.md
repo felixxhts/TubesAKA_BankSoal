@@ -52,14 +52,135 @@ Fitur yang dibangun:
 - Hasil pencarian menampilkan data karyawan, **jumlah perbandingan/langkah**, dan waktu eksekusi.
 - Kedua algoritma diakses lewat satu kontrak yang sama (Strategy Pattern).
 
-<!--## 10. Kesimpulan
+## 2. Dataset dan Pra-pemrosesan
 
-`ISI setelah data terkumpul.` Kerangka:
-1. Linear Search terbukti O(n) (best O(1)); waktunya naik berbanding lurus dengan n.
-2. Binary Search terbukti O(log n) (best O(1)); waktunya hampir datar saat n membesar.
-3. Hasil percobaan `sesuai/sebagian menyimpang` dari teori karena `alasan`.
-4. Binary Search direkomendasikan untuk HRIS dengan pencarian berulang pada data stabil, sedangkan Linear Search cukup untuk data kecil atau pencarian tunggal.
--->
+- **Sumber:** Employee/HR Dataset (Kaggle), data karyawan sintetis.
+- **Kolom dipakai:** `Employee ID`, `Title`, `Supervisor`.
+- **Pembersihan:** `ISI (mis. baris tanpa Employee ID dibuang, ID duplikat dihapus agar kunci unik)`.
+- **Ukuran data uji:** n = 100, 200, 400, 600, 800, 1000 (minimal 6 ukuran, rentang 100–1000).
+- **Teknik pengambilan data:** *sampling* tanpa pengembalian dari dataset asli. Bila dataset kurang dari 1000 baris unik, gunakan duplikasi/bootstrap dengan ID dibuat unik. `ISI sesuai yang kalian pakai`.
+- **Urutan data:**
+  - Linear Search diuji pada data **apa adanya** (tidak perlu urut).
+  - Binary Search memerlukan data **terurut berdasarkan Employee ID**. Pengurutan memakai **algoritma buatan sendiri** (`ISI: Merge Sort / Insertion Sort`), karena fungsi sort bawaan dilarang.
+
+## 3. Alasan Relevansi Algoritma
+
+**Linear Search (iteratif)** relevan karena:
+- Data HRIS di sistem nyata sering **belum terurut** (urutan mengikuti waktu input), dan Linear Search bisa langsung dipakai tanpa persiapan.
+- Cocok untuk daftar kecil atau pencarian yang jarang dilakukan, karena biaya persiapannya nol.
+- Implementasi sederhana, mudah diaudit, dan tidak bergantung pada urutan data.
+
+**Binary Search (rekursif)** relevan karena:
+- **Employee ID adalah kunci unik dan dapat diurutkan** (numerik/leksikografis), sehingga cocok dengan prasyarat Binary Search.
+- Pencarian berdasarkan ID adalah operasi yang **sangat sering diulang** di HRIS (buka profil, verifikasi, approval). Biaya pengurutan satu kali bisa dibagi ke banyak pencarian.
+- Pembagian ruang pencarian menjadi dua bagian secara berulang sangat alami dinyatakan secara rekursif.
+
+Memasangkan keduanya dalam satu fitur memungkinkan perbandingan nyata antara **biaya nol di depan tetapi lambat per pencarian** dan **biaya sorting di depan tetapi cepat per pencarian**.
+
+## 4. Arsitektur Aplikasi (Strategy Pattern)
+
+```
+          +------------------+
+          |  EmployeeSearch  |   <- konteks (kode pemanggil / UI)
+          |  strategy        |
+          +--------+---------+
+                   | memakai
+                   v
+        +----------------------+
+        |   SearchStrategy     |   <- kontrak: search(data, targetId)
+        +----------+-----------+      -> { index, comparisons }
+                   ^
+        +----------+-----------+
+        |                      |
++---------------+     +-----------------+
+| LinearSearch  |     | BinarySearch    |
+| (iteratif)    |     | (rekursif)      |
++---------------+     +-----------------+
+```
+
+Kode pemanggil hanya mengenal `SearchStrategy`. Mengganti algoritma tidak mengubah kode pemanggil, cukup mengganti objek strategi sesuai pilihan dropdown.
+
+## 5. Implementasi Algoritma
+
+> Contoh dalam JavaScript. Sesuaikan dengan bahasa/kode di repositori kalian.
+
+### 5.1 Kontrak dan konteks
+
+```javascript
+// Kontrak: setiap strategi punya method search(data, targetId)
+// Hasil: { index: number (-1 jika tidak ada), comparisons: number }
+class SearchStrategy {
+  search(data, targetId) { throw new Error("not implemented"); }
+}
+
+class EmployeeSearch {
+  constructor(strategy) { this.strategy = strategy; }
+  setStrategy(strategy) { this.strategy = strategy; }
+  find(data, targetId) { return this.strategy.search(data, targetId); }
+}
+```
+
+### 5.2 Linear Search (iteratif)
+
+```javascript
+class LinearSearch extends SearchStrategy {
+  search(data, targetId) {
+    let comparisons = 0;
+    for (let i = 0; i < data.length; i++) {
+      comparisons++;
+      if (data[i].employeeId === targetId) {
+        return { index: i, comparisons };
+      }
+    }
+    return { index: -1, comparisons };
+  }
+}
+```
+
+### 5.3 Binary Search (rekursif)
+
+```javascript
+class BinarySearch extends SearchStrategy {
+  search(data, targetId) {
+    const counter = { comparisons: 0 };
+    const index = this._bs(data, targetId, 0, data.length - 1, counter);
+    return { index, comparisons: counter.comparisons };
+  }
+
+  _bs(data, target, low, high, counter) {
+    if (low > high) return -1;                    // basis: tidak ditemukan
+    const mid = low + Math.floor((high - low) / 2);
+    counter.comparisons++;
+    if (data[mid].employeeId === target) return mid;   // basis: ditemukan
+    if (data[mid].employeeId < target)
+      return this._bs(data, target, mid + 1, high, counter);
+    return this._bs(data, target, low, mid - 1, counter);
+  }
+}
+```
+
+### 5.4 Pengurutan buatan sendiri (prasyarat Binary Search)
+
+```javascript
+// Merge Sort buatan sendiri (tanpa Array.prototype.sort)
+function mergeSortById(arr) {
+  if (arr.length <= 1) return arr;
+  const mid = Math.floor(arr.length / 2);
+  const left = mergeSortById(arr.slice(0, mid));
+  const right = mergeSortById(arr.slice(mid));
+  const out = [];
+  let i = 0, j = 0;
+  while (i < left.length && j < right.length) {
+    if (left[i].employeeId <= right[j].employeeId) out.push(left[i++]);
+    else out.push(right[j++]);
+  }
+  while (i < left.length) out.push(left[i++]);
+  while (j < right.length) out.push(right[j++]);
+  return out;
+}
+```
+
+Tidak ada fungsi `sort`, `indexOf`, `find`, `includes`, `binarySearch` bawaan maupun library pihak ketiga pada logika algoritma.
 
 ## 6. Metodologi Pengujian
 
@@ -90,52 +211,53 @@ function benchmark(strategy, data, target, R = 10000) {
 
 ## 7. Hasil Pengujian
 
-> **Isi tabel di bawah dari output aplikasi kalian.** Satuan: milidetik (ms) per satu pencarian. Sertakan juga rata-rata jumlah perbandingan agar analisisnya tidak bergantung pada derau waktu.
-
 ### 7.1 Linear Search (iteratif)
 
 | n | Best (ms) | Average (ms) | Worst (ms) | Perbandingan Best | Perbandingan Avg | Perbandingan Worst |
 |---:|---:|---:|---:|---:|---:|---:|
-| 100 | | | | | | |
-| 200 | | | | | | |
-| 400 | | | | | | |
-| 600 | | | | | | |
-| 800 | | | | | | |
-| 1000 | | | | | | |
+| 100 | 0.00000 | 0.00007 | 0.00010 | 1 | 51 | 100 |
+| 200 | 0.00000 | 0.00010 | 0.00022 | 1 | 101.41 | 200 |
+| 400 | 0.00000 | 0.00020 | 0.00040 | 1 | 204.22 | 400 |
+| 600 | 0.00000 | 0.00030 | 0.00060 | 1 | 301.93 | 600 |
+| 800 | 0.00000 | 0.00042 | 0.00077 | 1 | 407.07 | 800 |
+| 1000 | 0.00000 | 0.00050 | 0.00097 | 1 | 509.30 | 1000 |
 
 ### 7.2 Binary Search (rekursif)
 
 | n | Best (ms) | Average (ms) | Worst (ms) | Perbandingan Best | Perbandingan Avg | Perbandingan Worst |
 |---:|---:|---:|---:|---:|---:|---:|
-| 100 | | | | | | |
-| 200 | | | | | | |
-| 400 | | | | | | |
-| 600 | | | | | | |
-| 800 | | | | | | |
-| 1000 | | | | | | |
+| 100 | 0.00000 | 0.00005 | 0.00007 | 1 | 5.95 | 7 |
+| 200 | 0.00000 | 0.00005 | 0.00007 | 1 | 6.84 | 8 |
+| 400 | 0.00000 | 0.00007 | 0.00008 | 1 | 7.71 | 9 |
+| 600 | 0.00000 | 0.00007 | 0.00010 | 1 | 8.42 | 10 |
+| 800 | 0.00000 | 0.00007 | 0.00010 | 1 | 8.69 | 10 |
+| 1000 | 0.00000 | 0.00007 | 0.00010 | 1 | 9.13 | 10 |
 
 ### 7.3 Biaya pengurutan awal (untuk Binary Search)
 
 | n | Waktu sorting (ms) |
 |---:|---:|
-| 100 | |
-| 200 | |
-| 400 | |
-| 600 | |
-| 800 | |
-| 1000 | |
+| 100 | 0.00000 |
+| 200 | 0.00000 |
+| 400 | 0.00000 |
+| 600 | 0.10000 |
+| 800 | 0.20000 |
+| 1000 | 0.20000 |
+
+### 8.2 Rasio pertumbuhan (average case)
+
+| Perubahan n | Rasio waktu Linear | Rasio waktu Binary | Rasio perbandingan Linear | Rasio perbandingan Binary |
+|---|---:|---:|---:|---:|
+| 100 → 200 | 1.50 | 1.00 | 1.99 | 1.15 |
+| 200 → 400 | 2.00 | 1.33 | 2.01 | 1.13 |
 
 ### 7.4 Grafik
 
-Tambahkan grafik (waktu eksekusi vs ukuran data) sebagai gambar di folder `docs/` lalu tautkan:
+![Grafik Linear Search](./grafik-linear.png)
+![Grafik Binary Search](./grafik-binary.png)
+![Perbandingan Average Case](./grafik-perbandingan.png)
+![Perbandingan Average Case](./grafik-perbandingan-langkah.png)
 
-```markdown
-![Grafik Linear Search](docs/grafik-linear.png)
-![Grafik Binary Search](docs/grafik-binary.png)
-![Perbandingan Average Case](docs/grafik-perbandingan.png)
-```
-
-Disarankan tiga grafik: (1) Linear Search tiga skenario, (2) Binary Search tiga skenario, (3) perbandingan keduanya pada average case. Untuk menunjukkan perbedaan bentuk kurva, boleh ditambah grafik jumlah perbandingan vs n.
 
 ## 8. Analisis Kompleksitas: Teori vs Percobaan
 
@@ -232,6 +354,14 @@ Untuk n = 1000: sorting ≈ 1000 × 10 ≈ 10.000 perbandingan; hemat per pencar
 - **Rekomendasi:** simpan data karyawan dalam keadaan terurut berdasarkan Employee ID (urut saat import, sisipkan baru pada posisi yang tepat) dan gunakan Binary Search sebagai default; Linear Search tetap tersedia sebagai pembanding/cadangan.
 
 **Konsekuensi.** Kinerja pencarian stabil O(log n) dan skalabel, dengan *trade-off*: harus menjaga data tetap terurut, ada biaya tambahan pada penambahan data baru, dan penggunaan memori *stack* O(log n) untuk rekursi (tidak signifikan untuk n yang dipakai).
+
+## 10. Kesimpulan
+
+`ISI setelah data terkumpul.` Kerangka:
+1. Linear Search terbukti O(n) (best O(1)); waktunya naik berbanding lurus dengan n.
+2. Binary Search terbukti O(log n) (best O(1)); waktunya hampir datar saat n membesar.
+3. Hasil percobaan `sesuai/sebagian menyimpang` dari teori karena `alasan`.
+4. Binary Search direkomendasikan untuk HRIS dengan pencarian berulang pada data stabil, sedangkan Linear Search cukup untuk data kecil atau pencarian tunggal.
 
 ## 11. Cara Menjalankan
 
