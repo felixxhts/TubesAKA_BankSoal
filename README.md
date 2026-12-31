@@ -251,9 +251,9 @@ function benchmark(strategy, data, target, R = 10000) {
 Tambahkan grafik (waktu eksekusi vs ukuran data) sebagai gambar di folder `docs/` lalu tautkan:
 
 ```markdown
-![Grafik Linear Search](docs/grafik-linear.png)
-![Grafik Binary Search](docs/grafik-binary.png)
-![Perbandingan Average Case](docs/grafik-perbandingan.png)
+![Grafik Linear Search](grafik Linear.png)
+![Grafik Binary Search](grafik Binary.png)
+![Perbandingan Average Case](grafik Perbandingan.png)
 ```
 
 Disarankan tiga grafik: (1) Linear Search tiga skenario, (2) Binary Search tiga skenario, (3) perbandingan keduanya pada average case. Untuk menunjukkan perbedaan bentuk kurva, boleh ditambah grafik jumlah perbandingan vs n.
