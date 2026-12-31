@@ -248,15 +248,11 @@ function benchmark(strategy, data, target, R = 10000) {
 
 ### 7.4 Grafik
 
-Tambahkan grafik (waktu eksekusi vs ukuran data) sebagai gambar di folder `docs/` lalu tautkan:
-
 ```markdown
 ![Grafik Linear Search](grafik Linear.png)
 ![Grafik Binary Search](grafik Binary.png)
 ![Perbandingan Average Case](grafik Perbandingan.png)
 ```
-
-Disarankan tiga grafik: (1) Linear Search tiga skenario, (2) Binary Search tiga skenario, (3) perbandingan keduanya pada average case. Untuk menunjukkan perbedaan bentuk kurva, boleh ditambah grafik jumlah perbandingan vs n.
 
 ## 8. Analisis Kompleksitas: Teori vs Percobaan
 
