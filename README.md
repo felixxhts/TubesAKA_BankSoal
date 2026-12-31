@@ -248,12 +248,9 @@ function benchmark(strategy, data, target, R = 10000) {
 
 ### 7.4 Grafik
 
-```markdown
-![Grafik Linear Search](./grafik Linear.png)
-![Deskripsi Gambar](./grafik Perbandingan.png)
-![Grafik Binary Search](grafik Binary.png)
-![Perbandingan Average Case](grafik Perbandingan.png)
-```
+![Grafik Linear Search](./grafik%20Linear.png)
+![Grafik Binary Search](./grafik%20Binary.png)
+![Perbandingan Average Case](./grafik%20Perbandingan.png)
 
 ## 8. Analisis Kompleksitas: Teori vs Percobaan
 
