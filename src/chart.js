@@ -1,13 +1,14 @@
 // Grafik garis manual di <canvas> (tanpa library grafik).
 function drawLineChart(canvas, cfg) {
   const dpr = window.devicePixelRatio || 1;
-  const W = canvas.clientWidth || 640, H = 340;
+  const W = Math.max(320, (canvas.parentElement ? canvas.parentElement.clientWidth - 18 : 0) || canvas.clientWidth || 640), H = 340;
+  canvas.style.width = W + "px";
   canvas.width = W * dpr; canvas.height = H * dpr; canvas.style.height = H + "px";
   const ctx = canvas.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
 
-  const m = { l: 70, r: 18, t: 56, b: 48 };
+  const m = { l: 88, r: 20, t: 56, b: 48 };
   const pw = W - m.l - m.r, ph = H - m.t - m.b;
   const xs = cfg.xs;
   let ymax = 0;

@@ -13,4 +13,15 @@ class LinearSearch extends SearchStrategy {
     }
     return { index: -1, comparisons };
   }
+
+  // Jejak langkah untuk penjelasan di UI (tidak ikut diukur waktunya).
+  trace(data, targetId) {
+    const steps = [];
+    for (let i = 0; i < data.length; i++) {
+      const same = data[i].employeeId === targetId;
+      steps.push({ i, id: data[i].employeeId, same });
+      if (same) break;
+    }
+    return steps;
+  }
 }

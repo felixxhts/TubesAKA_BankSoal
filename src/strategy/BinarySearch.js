@@ -18,4 +18,19 @@ class BinarySearch extends SearchStrategy {
     if (midId < target) return this._bs(data, target, mid + 1, high, counter);
     return this._bs(data, target, low, mid - 1, counter);
   }
+
+  // Jejak langkah rekursi untuk penjelasan di UI (tidak ikut diukur waktunya).
+  trace(data, targetId) {
+    const steps = [];
+    let low = 0, high = data.length - 1;
+    while (low <= high) {
+      const mid = low + Math.floor((high - low) / 2);
+      const midId = data[mid].employeeId;
+      const act = midId === targetId ? "ditemukan" : (midId < targetId ? "cari kanan: low = mid + 1" : "cari kiri: high = mid - 1");
+      steps.push({ low, high, mid, id: midId, act });
+      if (midId === targetId) break;
+      if (midId < targetId) low = mid + 1; else high = mid - 1;
+    }
+    return steps;
+  }
 }

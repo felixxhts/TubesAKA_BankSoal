@@ -7,18 +7,55 @@ function medianOf(values) {
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
 }
 
-// Rata-rata waktu (ms) per pencarian: ulangi R kali, ulangi `repeats` kali, ambil median.
-function timeStrategy(strategy, data, targets, R, repeats) {
-  const warm = R < 500 ? R : 500;
-  for (let i = 0; i < warm; i++) strategy.search(data, targets[i % targets.length]);   // pemanasan JIT
-  const times = [];
+// Kalibrasi: naikkan R sampai total waktu satu putaran >= minMs, agar jauh di atas resolusi timer.
+function calibrateR(strategy, data, targets, startR, minMs) {
+  let R = startR;
+  for (let guard = 0; guard < 40; guard++) {
+    const t0 = performance.now();
+    for (let r = 0; r < R; r++) strategy.search(data, targets[r % targets.length]);
+    const el = performance.now() - t0;
+    if (el >= minMs || R >= 8000000) return R;
+    R = el <= 0 ? R * 16 : Math.min(8000000, Math.ceil(R * Math.max(2, (minMs * 1.25) / el)));
+  }
+  return R;
+}
+
+// Waktu per satu pencarian = (waktu_akhir - waktu_awal) / R, diulang `repeats` kali, diambil median.
+// Mengembalikan juga R dan total waktu agar rumusnya bisa ditampilkan.
+function measureDetailed(strategy, data, targets, startR, repeats, minMs) {
+  const R = calibrateR(strategy, data, targets, startR, minMs);   // sekaligus pemanasan JIT
+  const totals = [];
   for (let rep = 0; rep < repeats; rep++) {
     const t0 = performance.now();
     for (let r = 0; r < R; r++) strategy.search(data, targets[r % targets.length]);
     const t1 = performance.now();
-    times.push((t1 - t0) / R);
+    totals.push(t1 - t0);
   }
-  return medianOf(times);
+  const totalMs = medianOf(totals);
+  return { R, repeats, totalMs, perMs: totalMs / R };
+}
+
+function timeStrategy(strategy, data, targets, R, repeats) {
+  return measureDetailed(strategy, data, targets, R, repeats, 3).perMs;
+}
+
+// Waktu pengurutan: ulangi sort beberapa kali dalam satu pengukuran lalu bagi.
+function measureSort(data) {
+  let R = 1;
+  for (let guard = 0; guard < 30; guard++) {
+    const t0 = performance.now();
+    for (let r = 0; r < R; r++) mergeSortById(data);
+    const el = performance.now() - t0;
+    if (el >= 5 || R >= 100000) break;
+    R = el <= 0 ? R * 16 : Math.ceil(R * Math.max(2, 6 / el));
+  }
+  const totals = [];
+  for (let k = 0; k < 5; k++) {
+    const t0 = performance.now();
+    for (let r = 0; r < R; r++) mergeSortById(data);
+    totals.push(performance.now() - t0);
+  }
+  return medianOf(totals) / R;
 }
 
 // Rata-rata jumlah perbandingan atas semua target (tidak diukur waktunya).
@@ -68,15 +105,9 @@ async function runBenchmark(pool, opts, onProgress) {
     const data = sampleEmployees(pool, n, rng);       // urutan acak (data apa adanya)
     const bootstrapped = data.some((e) => e.synthetic);
 
-    // biaya pengurutan (median 5 kali)
-    const sortTimes = [];
-    let sorted = null;
-    for (let k = 0; k < 5; k++) {
-      const t0 = performance.now();
-      sorted = mergeSortById(data);
-      sortTimes.push(performance.now() - t0);
-    }
-    const sortMs = medianOf(sortTimes);
+    // biaya pengurutan (waktu per satu kali sort, dari pengulangan)
+    const sortMs = measureSort(data);
+    const sorted = mergeSortById(data);
 
     const avgTargets = randomTargets(data, 100, rng);
     const absent = absentId(data);

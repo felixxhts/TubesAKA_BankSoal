@@ -1,0 +1,68 @@
+[33mcommit 180a3d9324d725ea14ecc637c4c16a7f2a66bc28[m
+Author: Felix Hutasoit <hts[1;31mfelix[mx@gmail.com>
+Date:   Sat Dec 19 20:13:25 2026 +0700
+
+    Update README: Remove conclusion and add run instructions
+    
+    Removed conclusion section and added instructions for running the project.
+
+[33mcommit cbd8a88a9d6b2a8954b0bb1e51ecf2f3e6ecefe6[m
+Author: Felix Hutasoit <hts[1;31mfelix[mx@gmail.com>
+Date:   Sat Dec 19 20:06:10 2026 +0700
+
+    mengubah local host jadi public
+    
+    Updated application access URL in README.
+
+[33mcommit ddefacc9b20f4c9c083fc0290939053cd1b3f2f3[m
+Author: Felix Hutasoit <hts[1;31mfelix[mx@gmail.com>
+Date:   Sat Dec 19 19:44:28 2026 +0700
+
+    Cara menjalankan aplikasinya
+
+[33mcommit 646d27ce94937df748382c58c580b761cc669d0d[m
+Merge: d77860c e1083fb
+Author: [1;31mfelix[mxhts <hts[1;31mfelix[mx@gmail.com>
+Date:   Sat Dec 19 19:42:00 2026 +0700
+
+    Ulang
+
+[33mcommit d77860c475f1d010c4e464e44d1d171cc956d59f[m
+Author: [1;31mfelix[mxhts <hts[1;31mfelix[mx@gmail.com>
+Date:   Sat Dec 19 19:37:23 2026 +0700
+
+    Web
+
+[33mcommit e1083fb6ded3d9b15f1609bb33cd4ed5023a65e9[m
+Author: Felix Hutasoit <hts[1;31mfelix[mx@gmail.com>
+Date:   Sat Dec 19 19:27:08 2026 +0700
+
+    Add files via upload
+
+[33mcommit 83cae1260be62dc14cc702d225ea039bcce8414e[m
+Author: Felix Hutasoit <hts[1;31mfelix[mx@gmail.com>
+Date:   Sat Dec 19 19:20:54 2026 +0700
+
+    Daftar isi & Studi Kasus
+    
+    Added table of contents and project description to README.
+
+[33mcommit a0bc8e7afdf9cc31472264de7514623d0a8cd1ba[m
+Author: Felix Hutasoit <hts[1;31mfelix[mx@gmail.com>
+Date:   Sat Dec 19 19:18:28 2026 +0700
+
+    Update profil
+
+[33mcommit 88414b181e400e535af3295a93cae132a93b83a3[m
+Author: Felix Hutasoit <hts[1;31mfelix[mx@gmail.com>
+Date:   Sat Dec 19 19:16:26 2026 +0700
+
+    Nama Kelompok
+    
+    Updated project title and added project details including features, team members, and tech stack.
+
+[33mcommit c1364063960720e6c6188f0bba3bc579cd8f915d[m
+Author: Felix Hutasoit <hts[1;31mfelix[mx@gmail.com>
+Date:   Sat Dec 19 19:05:17 2026 +0700
+
+    Initial commit
